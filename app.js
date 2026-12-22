@@ -140,7 +140,7 @@ function getSearchValues() {
 }
 
 function validateSearch(search) {
-  if (!search.destination) return "Add a destination to get started.";
+  if (!search.destination) return "Select a city to get started.";
   if (!search.checkin || !search.checkout) return "Choose both check-in and check-out dates.";
   if (search.checkin < localISODate()) return "Check-in can’t be in the past.";
   if (search.checkout <= search.checkin) return "Check-out needs to be after check-in.";
@@ -402,7 +402,11 @@ async function initialize() {
     return;
   }
 
-  document.querySelector("#destination").value = "Goa";
+  const destinationSelect = document.querySelector("#destination");
+  [...new Set(properties.map((property) => property.destination))].sort().forEach((city) => {
+    destinationSelect.add(new Option(city, city));
+  });
+  destinationSelect.value = "Goa";
   document.querySelector("#budget").value = "6500";
   lastSearch = getSearchValues();
   currentMatches = rankProperties(lastSearch);
