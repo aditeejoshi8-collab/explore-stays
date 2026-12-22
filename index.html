@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f6f1">
+    <meta name="description" content="Find a stay that feels right for your next trip.">
+    <title>Elsewhere — find your kind of stay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Elsewhere home">
+        <span class="brand-mark" aria-hidden="true">e.</span>
+        <span>elsewhere</span>
+      </a>
+      <div class="header-note"><span class="sparkle" aria-hidden="true">✳</span> Thoughtful stays, picked for you</div>
+      <a class="header-link" href="#search">Plan a trip <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A better way to get away</p>
+          <h1 id="page-title">Find a stay that<br>feels <em>like you.</em></h1>
+          <p class="intro-text">Tell us a little about your trip. We’ll find the places that make sense for it.</p>
+        </div>
+        <div class="intro-art" aria-hidden="true">
+          <div class="art-caption"><span>Somewhere<br>to slow down</span><span class="caption-star">✳</span></div>
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=960&q=85" alt="">
+          <div class="art-stamp">GO<br>YOUR<br>OWN WAY</div>
+        </div>
+      </section>
+
+      <section class="search-panel" id="search" aria-labelledby="search-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Your next little escape</p>
+            <h2 id="search-title">What does your trip look like?</h2>
+          </div>
+          <span class="panel-step"><span>01</span> / 01</span>
+        </div>
+        <form id="search-form">
+          <div class="form-grid form-grid-main">
+            <label class="field field-destination">
+              <span class="field-label"><span class="field-icon" aria-hidden="true">⌖</span> Destination</span>
+              <input id="destination" name="destination" placeholder="City or area" autocomplete="off" required>
+            </label>
+            <label class="field">
+              <span class="field-label"><span class="field-icon" aria-hidden="true">▦</span> Check in</span>
+              <input id="checkin" name="checkin" type="date" required>
+            </label>
+            <label class="field">
+              <span class="field-label"><span class="field-icon" aria-hidden="true">▦</span> Check out</span>
+              <input id="checkout" name="checkout" type="date" required>
+            </label>
+            <label class="field field-guests">
+              <span class="field-label"><span class="field-icon" aria-hidden="true">♧</span> Guests</span>
+              <span class="guest-inputs">
+                <input id="adults" name="adults" type="number" min="1" max="16" value="2" aria-label="Adults" required>
+                <span>adults</span>
+                <span class="guest-divider">·</span>
+                <input id="children" name="children" type="number" min="0" max="10" value="0" aria-label="Children">
+                <span>children</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="form-grid form-grid-preferences">
+            <label class="field">
+              <span class="field-label">Budget <span class="optional">(optional)</span></span>
+              <span class="budget-input">
+                <span aria-hidden="true">₹</span>
+                <input id="budget" name="budget" type="number" min="1" placeholder="No limit" inputmode="numeric">
+                <select id="budget-basis" name="budgetBasis" aria-label="Budget type">
+                  <option value="night">per night</option>
+                  <option value="total">total trip</option>
+                </select>
+              </span>
+            </label>
+            <label class="field">
+              <span class="field-label">Kind of stay</span>
+              <select id="stay-type" name="stayType">
+                <option value="any">No preference</option>
+                <option value="entire">Entire place</option>
+                <option value="private">Private room</option>
+              </select>
+            </label>
+            <label class="field field-description">
+              <span class="field-label">A little more about your trip <span class="optional">(optional)</span></span>
+              <input id="description" name="description" placeholder="e.g. quiet, near the beach, good for work">
+            </label>
+          </div>
+
+          <fieldset class="amenities">
+            <legend>Must-haves <span class="optional">— pick what matters</span></legend>
+            <div class="amenity-options">
+              <label class="amenity-chip"><input type="checkbox" name="amenities" value="WiFi"><span class="check-box" aria-hidden="true">✓</span> Wi-Fi</label>
+              <label class="amenity-chip"><input type="checkbox" name="amenities" value="Kitchen"><span class="check-box" aria-hidden="true">✓</span> Kitchen</label>
+              <label class="amenity-chip"><input type="checkbox" name="amenities" value="Parking"><span class="check-box" aria-hidden="true">✓</span> Parking</label>
+              <label class="amenity-chip"><input type="checkbox" name="amenities" value="Air conditioning"><span class="check-box" aria-hidden="true">✓</span> Air conditioning</label>
+              <label class="amenity-chip"><input type="checkbox" name="amenities" value="Pet friendly"><span class="check-box" aria-hidden="true">✓</span> Pet friendly</label>
+              <label class="amenity-chip"><input type="checkbox" name="amenities" value="Accessibility"><span class="check-box" aria-hidden="true">✓</span> Accessibility</label>
+              <label class="amenity-chip"><input type="checkbox" name="amenities" value="Workspace"><span class="check-box" aria-hidden="true">✓</span> Workspace</label>
+              <label class="amenity-chip"><input type="checkbox" name="amenities" value="Beach Nearby"><span class="check-box" aria-hidden="true">✓</span> Near the beach</label>
+            </div>
+          </fieldset>
+          <div class="form-footer">
+            <span class="privacy-note"><span aria-hidden="true">✳</span> Just good suggestions. No booking, no fuss.</span>
+            <button class="primary-button" type="submit">Find my stays <span aria-hidden="true">↗</span></button>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="results-section" id="results-section" aria-live="polite">
+        <div id="results-content"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">e.</span><span>elsewhere</span></a>
+      <span>A small collection of stays for wherever you’re headed.</span>
+      <span class="footer-note">Fictional sample data · Not live Airbnb inventory</span>
+    </footer>
+  </body>
+</html>
